@@ -1,0 +1,19 @@
+{
+ "sessions_streamed": 13500,
+ "days": 506,
+ "micro_batches": 52,
+ "stream_seconds": 81.9,
+ "mean_batch_ms": 1313.2,
+ "threshold": 0.8211,
+ "threads": 2984,
+ "threads_2plus": 564,
+ "singletons_share": 0.811,
+ "largest_thread": 660,
+ "largest_share": 0.0489,
+ "median_size_of_2plus": 3.0,
+ "evidence_pairs": 323,
+ "evidence_pairs_same_thread": 0.6285,
+ "shuffled_labels_same_thread": 0.0121,
+ "matched_pairs_median_thread_size": 154.0,
+ "matched_pairs_in_threads_up_to_20": 18
+}
