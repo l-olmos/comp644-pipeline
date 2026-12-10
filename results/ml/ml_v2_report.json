@@ -1,0 +1,179 @@
+{
+ "sessions": 14796,
+ "vocabulary": 27038,
+ "conditions": {
+  "many": {
+   "pairs": 23304,
+   "positives": 423,
+   "targets_in_pool": 0.698,
+   "targets_in_centroid_top50": 0.5726,
+   "models": {
+    "lr_v1": {
+     "auc_roc": 0.7782,
+     "auc_pr": 0.0572,
+     "coefficients": {
+      "cos_centroid": -0.13,
+      "pair_best3": 0.28,
+      "pair_max": 1.029,
+      "lexical": -0.036,
+      "log_n_seed": 0.044,
+      "log_n_cand": -0.294,
+      "rank_centroid": -0.538
+     }
+    },
+    "gbt_v1": {
+     "auc_roc": 0.7948,
+     "auc_pr": 0.1036,
+     "importances": {
+      "cos_centroid": 0.226,
+      "pair_best3": 0.111,
+      "pair_max": 0.208,
+      "lexical": 0.257,
+      "log_n_seed": 0.013,
+      "log_n_cand": 0.047,
+      "rank_centroid": 0.138
+     }
+    },
+    "lr_v2": {
+     "auc_roc": 0.798,
+     "auc_pr": 0.0774,
+     "coefficients": {
+      "cos_centroid": -0.223,
+      "pair_best3": 0.274,
+      "pair_max": 0.885,
+      "lexical": -0.743,
+      "log_n_seed": 0.032,
+      "log_n_cand": -0.262,
+      "rank_centroid": -0.553,
+      "tfidf_cos": 0.093,
+      "rare_shared": 0.672,
+      "entity_shared": 0.243
+     }
+    },
+    "gbt_v2": {
+     "auc_roc": 0.7874,
+     "auc_pr": 0.108,
+     "importances": {
+      "cos_centroid": 0.169,
+      "pair_best3": 0.068,
+      "pair_max": 0.14,
+      "lexical": 0.168,
+      "log_n_seed": 0.005,
+      "log_n_cand": 0.029,
+      "rank_centroid": 0.086,
+      "tfidf_cos": 0.13,
+      "rare_shared": 0.149,
+      "entity_shared": 0.057
+     }
+    }
+   },
+   "link_R@5": {
+    "cos_centroid": 0.1736,
+    "pair_best3": 0.2441,
+    "lexical": 0.2858,
+    "tfidf_cos": 0.2095,
+    "rare_shared": 0.2628,
+    "entity_shared": 0.1486,
+    "lr_v1": 0.2605,
+    "gbt_v1": 0.3219,
+    "lr_v2": 0.2985,
+    "gbt_v2": 0.3281
+   },
+   "test": {
+    "best_v2_model": "gbt_v2",
+    "best_single": "lexical",
+    "diff_R@5": 0.0423,
+    "p": 0.1643,
+    "better_q": 26,
+    "worse_q": 21
+   }
+  },
+  "one": {
+   "pairs": 27445,
+   "positives": 568,
+   "targets_in_pool": 0.9373,
+   "targets_in_centroid_top50": 0.9175,
+   "models": {
+    "lr_v1": {
+     "auc_roc": 0.9687,
+     "auc_pr": 0.7271,
+     "coefficients": {
+      "cos_centroid": 0.392,
+      "pair_best3": 0.304,
+      "pair_max": 0.484,
+      "lexical": 1.031,
+      "log_n_seed": 0.033,
+      "log_n_cand": 0.363,
+      "rank_centroid": -0.447
+     }
+    },
+    "gbt_v1": {
+     "auc_roc": 0.9858,
+     "auc_pr": 0.8013,
+     "importances": {
+      "cos_centroid": 0.055,
+      "pair_best3": 0.028,
+      "pair_max": 0.038,
+      "lexical": 0.606,
+      "log_n_seed": 0.005,
+      "log_n_cand": 0.119,
+      "rank_centroid": 0.148
+     }
+    },
+    "lr_v2": {
+     "auc_roc": 0.976,
+     "auc_pr": 0.7772,
+     "coefficients": {
+      "cos_centroid": 0.296,
+      "pair_best3": 0.255,
+      "pair_max": 0.355,
+      "lexical": 0.714,
+      "log_n_seed": 0.003,
+      "log_n_cand": 0.456,
+      "rank_centroid": -0.525,
+      "tfidf_cos": 0.102,
+      "rare_shared": 0.53,
+      "entity_shared": 0.274
+     }
+    },
+    "gbt_v2": {
+     "auc_roc": 0.9855,
+     "auc_pr": 0.842,
+     "importances": {
+      "cos_centroid": 0.028,
+      "pair_best3": 0.018,
+      "pair_max": 0.035,
+      "lexical": 0.297,
+      "log_n_seed": 0.002,
+      "log_n_cand": 0.078,
+      "rank_centroid": 0.115,
+      "tfidf_cos": 0.043,
+      "rare_shared": 0.349,
+      "entity_shared": 0.034
+     }
+    }
+   },
+   "link_R@5": {
+    "cos_centroid": 0.7168,
+    "pair_best3": 0.7229,
+    "lexical": 0.8421,
+    "tfidf_cos": 0.646,
+    "rare_shared": 0.8113,
+    "entity_shared": 0.4216,
+    "lr_v1": 0.8417,
+    "gbt_v1": 0.8778,
+    "lr_v2": 0.865,
+    "gbt_v2": 0.8787
+   },
+   "test": {
+    "best_v2_model": "gbt_v2",
+    "best_single": "lexical",
+    "diff_R@5": 0.0365,
+    "p": 0.082,
+    "better_q": 22,
+    "worse_q": 8
+   }
+  }
+ },
+ "seconds": 356.0
+}
