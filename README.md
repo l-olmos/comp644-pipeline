@@ -9,7 +9,7 @@ processes new conversations as they arrive.
 
 | Component | Status | Where |
 |---|---|---|
-| 1. Data ingestion & storage (≥ 1 GB raw → Parquet) | Partly done: schema + Parquet for LongMemEval S (278 MB). To do: add LongMemEval M (~2.7 GB), schema write-up | `chatscale/chatscale/spark_eda.py`, `docs/` |
+| 1. Data ingestion & storage (≥ 1 GB raw → Parquet) | Built: S + M (3.0 GB raw) → JSON Lines → 4 Parquet tables; schema in `docs/schema.md`. Tested on S; M run pending | `pipeline/ingest/`, `docs/schema.md` |
 | 2. Distributed processing (Spark, ≥ 2 non-trivial transformations) | Partly done: cleaning, joins with published summaries/facts, iterative-join thread grouping. To do: window function, UDF | `chatscale/chatscale/spark_eda.py`, `pipeline/threads/thread_graph_spark.py` |
 | 3. Streaming simulation (Spark Structured Streaming) | To do | |
 | 4. Machine learning (MLlib, with metrics) | To do (link classifier; clustering into threads) | |
@@ -50,10 +50,16 @@ pip install -e "chatscale[spark]" scipy
 # data
 mkdir -p data && cd data
 wget https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json
+wget https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_m_cleaned.json
 cd ..
 ```
 
 ## Running what exists
+
+```bash
+# 1. Ingestion: raw S + M (in ~/Downloads by default) -> data/landing (JSON Lines) -> data/parquet
+bash pipeline/ingest/run_ingest.sh            # DATA=/other/folder MEM=6g to change defaults
+```
 
 ```bash
 # Spark: load, clean, join, explore -> Parquet, tables, charts
