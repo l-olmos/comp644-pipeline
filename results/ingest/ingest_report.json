@@ -1,0 +1,49 @@
+{
+ "sources": {
+  "s": {
+   "path": "data/landing/longmemeval_s.jsonl",
+   "bytes": 257638539
+  },
+  "m": {
+   "path": "data/landing/longmemeval_m.jsonl",
+   "bytes": 2543847767
+  }
+ },
+ "rows": {
+  "questions": 1000,
+  "question_sessions": 261522,
+  "sessions": 51957,
+  "messages": 543644
+ },
+ "questions_by_source": {
+  "s": 500,
+  "m": 500
+ },
+ "sessions_by_kind": {
+  "personal": 22590,
+  "ultrachat": 19312,
+  "sharegpt": 9115,
+  "evidence": 940
+ },
+ "messages_by_role": {
+  "user": 270409,
+  "assistant": 273235
+ },
+ "ids_with_several_contents": 0,
+ "unparsed_session_dates": 0,
+ "empty_messages": 46,
+ "words": 82929067,
+ "parquet_bytes": {
+  "questions": 250090,
+  "question_sessions": 1942698,
+  "sessions": 2265535,
+  "messages": 259556546
+ },
+ "write_seconds": {
+  "questions": 4.8,
+  "question_sessions": 17.0,
+  "sessions": 6.3,
+  "messages": 6.0
+ },
+ "total_seconds": 43.0
+}
