@@ -25,8 +25,8 @@ the sessions in its history (`haystack_*`, aligned by position) and the ids of i
 | table | one row per | key | partitioned by | columns |
 |---|---|---|---|---|
 | `questions` | question | (source, question_id) | `source` | question_type, question, answer, question_time, is_abstention, n_sessions, n_evidence_sessions |
-| `question_sessions` | session in a question's history | (source, question_id, pos) | `source` | session_key, is_evidence |
-| `sessions` | distinct chat session | session_key | `kind` | session_id, date_str, session_time, n_messages, n_versions, n_question_uses, is_evidence |
+| `question_sessions` | session in a question's history | (source, question_id, pos) | `source` | session_key, is_evidence, date_str, session_time |
+| `sessions` | distinct chat session | session_key | `kind` | session_id, session_time (earliest use), n_dates, n_messages, n_versions, n_question_uses, is_evidence |
 | `messages` | message | (session_key, turn_idx) | `kind` | role, content, has_answer, n_chars, n_words |
 
 ## Decisions
@@ -45,6 +45,11 @@ the sessions in its history (`haystack_*`, aligned by position) and the ids of i
   row groups.
 - **Parquet**: columnar and compressed (S: 0.26 GB of JSON Lines → 0.10 GB of Parquet, almost all of it
   message text); jobs that only need counts or ids never read the text column.
+- **A session's date belongs to its use, not to the session.** LongMemEval gives each question's history its
+  own dates, so the same session can carry different dates in different questions (S: 3,942 of 19,195 sessions,
+  up to 6 dates). The date is kept per use in `question_sessions`; `sessions.session_time` is the earliest use
+  and `n_dates` counts the distinct dates. (A first version took the date of whichever copy came first, so
+  adding M changed S sessions' dates; the earliest date does not depend on which files are loaded.)
 - **Dates** are parsed from `2023/05/20 (Sat) 02:21` to timestamps; anything unparseable becomes null and is
   counted in the report instead of failing the job.
 - **Text is kept as is** (no trimming or lowercasing) so it still matches the embedding cache, which is keyed by
@@ -55,5 +60,5 @@ the sessions in its history (`haystack_*`, aligned by position) and the ids of i
 Row counts per table, questions per source, sessions per kind, messages per role, ids with several contents,
 unparsed dates, empty messages, total words, Parquet bytes and timings. For S alone it reproduces the earlier
 EDA exactly: 500 questions, 23,867 question-session pairs, 19,195 sessions, 199,509 messages (99,053 user),
-31.7M words, 10 empty messages, 0 conflicting ids, 0 unparsed dates. Loading S twice under two names keeps
+31.7M words, 10 empty messages, 0 conflicting ids, 0 unparsed dates; 3,942 sessions with more than one date. Loading S twice under two names keeps
 19,195 sessions (stored once) and doubles `question_sessions`.

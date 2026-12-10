@@ -100,7 +100,8 @@ def main():
                   F.col("h.haystack_dates").alias("date_str"),
                   F.col("h.haystack_sessions").alias("turns"),
                   F.array_contains("answer_session_ids", F.col("h.haystack_session_ids")).alias("is_evidence"))
-          .withColumn("signature", F.sha2(F.to_json("turns"), 256)))
+          .withColumn("signature", F.sha2(F.to_json("turns"), 256))
+          .withColumn("session_time", parse_date(F.col("date_str"))))
 
     # window 1: does this id occur with more than one content? -> key
     by_id = Window.partitionBy("session_id")
@@ -110,7 +111,9 @@ def main():
                       .otherwise(F.col("session_id"))))
     qs = qs.persist()
 
-    question_sessions = qs.select("source", "question_id", "pos", "session_key", "is_evidence")
+    # a session's date belongs to its use: the same session can carry different dates in different questions
+    question_sessions = qs.select("source", "question_id", "pos", "session_key", "is_evidence",
+                                  "date_str", "session_time")
 
     # window 2: one canonical copy per key, plus how many questions use it
     by_key = Window.partitionBy("session_key")
@@ -118,11 +121,13 @@ def main():
     sessions_full = (qs.withColumn("rn", F.row_number().over(first))
                      .withColumn("n_question_uses", F.count("*").over(by_key))
                      .withColumn("any_evidence", F.max(F.col("is_evidence").cast("int")).over(by_key))
+                     .withColumn("first_time", F.min("session_time").over(by_key))
+                     .withColumn("n_dates", F.size(F.collect_set("date_str").over(by_key)))
                      .filter("rn = 1")
-                     .select("session_key", "session_id", "date_str", "turns", "n_versions", "n_question_uses",
+                     .select("session_key", "session_id", "turns", "n_versions", "n_question_uses",
+                             F.col("first_time").alias("session_time"), "n_dates",
                              F.col("any_evidence").cast("boolean").alias("is_evidence"),
                              kind_of(F.col("session_id")).alias("kind"))
-                     .withColumn("session_time", parse_date(F.col("date_str")))
                      .withColumn("n_messages", F.size("turns")))
     sessions_full = sessions_full.persist()
 
@@ -162,7 +167,8 @@ def main():
         "sessions_by_kind": {r["kind"]: r["count"] for r in P["sessions"].groupBy("kind").count().collect()},
         "messages_by_role": {r["role"]: r["count"] for r in P["messages"].groupBy("role").count().collect()},
         "ids_with_several_contents": P["sessions"].filter("n_versions > 1").select("session_id").distinct().count(),
-        "unparsed_session_dates": P["sessions"].filter("session_time IS NULL").count(),
+        "unparsed_session_dates": P["question_sessions"].filter("session_time IS NULL").count(),
+        "sessions_with_several_dates": P["sessions"].filter("n_dates > 1").count(),
         "empty_messages": P["messages"].filter("n_words = 0").count(),
         "words": P["messages"].agg(F.sum("n_words")).first()[0],
         "parquet_bytes": {n: sum(f.stat().st_size for f in (out / n).rglob("*.parquet")) for n in P},
