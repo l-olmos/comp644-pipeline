@@ -1,0 +1,17 @@
+# data and large files
+data/
+*.json.gz
+*.zip
+*.npz
+*.parquet
+spark-warehouse/
+out/
+runs/
+# caches
+__pycache__/
+*.egg-info/
+.venv/
+*_cache/
+# private: never commit personal chat exports
+*conversations*.json
+private/

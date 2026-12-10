@@ -1,0 +1,177 @@
+{
+ "archive_sessions": 9954,
+ "edges": 8655,
+ "spark_rounds": 63,
+ "spark_matches_union_find": true,
+ "mutual_top5": {
+  "threads_2plus": 708,
+  "sessions_in_threads": 6799,
+  "largest_thread": 3482,
+  "largest_share": 0.3498,
+  "median_thread_size": 2.0,
+  "evidence_pairs": 303,
+  "evidence_pairs_same_thread": 0.538,
+  "median_size_of_their_thread": 3482.0
+ },
+ "random_edges_mean": {
+  "threads_2plus": 417.0,
+  "sessions_in_threads": 8219.6,
+  "largest_thread": 7057.2,
+  "largest_share": 0.709,
+  "median_thread_size": 2.0,
+  "evidence_pairs": 303.0,
+  "evidence_pairs_same_thread": 0.503,
+  "median_size_of_their_thread": 7057.2
+ },
+ "thread_size_histogram": [
+  {
+   "count": 1,
+   "threads": 3155
+  },
+  {
+   "count": 2,
+   "threads": 385
+  },
+  {
+   "count": 3,
+   "threads": 115
+  },
+  {
+   "count": 4,
+   "threads": 56
+  },
+  {
+   "count": 5,
+   "threads": 29
+  },
+  {
+   "count": 6,
+   "threads": 19
+  },
+  {
+   "count": 7,
+   "threads": 22
+  },
+  {
+   "count": 8,
+   "threads": 12
+  },
+  {
+   "count": 9,
+   "threads": 10
+  },
+  {
+   "count": 10,
+   "threads": 6
+  },
+  {
+   "count": 11,
+   "threads": 5
+  },
+  {
+   "count": 12,
+   "threads": 6
+  },
+  {
+   "count": 13,
+   "threads": 4
+  },
+  {
+   "count": 14,
+   "threads": 1
+  },
+  {
+   "count": 15,
+   "threads": 1
+  },
+  {
+   "count": 16,
+   "threads": 2
+  },
+  {
+   "count": 17,
+   "threads": 3
+  },
+  {
+   "count": 18,
+   "threads": 3
+  },
+  {
+   "count": 19,
+   "threads": 4
+  },
+  {
+   "count": 20,
+   "threads": 4
+  },
+  {
+   "count": 23,
+   "threads": 2
+  },
+  {
+   "count": 24,
+   "threads": 1
+  },
+  {
+   "count": 26,
+   "threads": 1
+  },
+  {
+   "count": 27,
+   "threads": 3
+  },
+  {
+   "count": 29,
+   "threads": 2
+  },
+  {
+   "count": 30,
+   "threads": 1
+  },
+  {
+   "count": 33,
+   "threads": 1
+  },
+  {
+   "count": 35,
+   "threads": 1
+  },
+  {
+   "count": 37,
+   "threads": 1
+  },
+  {
+   "count": 39,
+   "threads": 1
+  },
+  {
+   "count": 41,
+   "threads": 1
+  },
+  {
+   "count": 45,
+   "threads": 1
+  },
+  {
+   "count": 53,
+   "threads": 1
+  },
+  {
+   "count": 78,
+   "threads": 1
+  },
+  {
+   "count": 94,
+   "threads": 1
+  },
+  {
+   "count": 98,
+   "threads": 1
+  },
+  {
+   "count": 3482,
+   "threads": 1
+  }
+ ],
+ "seconds": 45.9
+}

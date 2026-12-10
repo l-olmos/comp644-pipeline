@@ -1,0 +1,161 @@
+{
+ "flat_check": {
+  "1000": 0.92,
+  "10000": 0.766,
+  "50000": 0.575,
+  "100000": 0.465
+ },
+ "summary": {
+  "1000": {
+   "A_centroid_all_R@5": 0.9052,
+   "A_centroid_all_R@10": 0.9404,
+   "B_centroid_user_R@5": 0.9066,
+   "B_centroid_user_R@10": 0.9493,
+   "C_pairs_user_R@5": 0.9298,
+   "C_pairs_user_R@10": 0.9536,
+   "D_lexical_user_R@5": 0.7022,
+   "D_lexical_user_R@10": 0.7949,
+   "A_centroid_all_any@5": 0.946,
+   "B_centroid_user_any@5": 0.9435,
+   "C_pairs_user_any@5": 0.9628,
+   "D_lexical_user_any@5": 0.7902,
+   "random_R@5": 0.0525,
+   "random_R@10": 0.1051,
+   "n_questions": 121,
+   "n_seeds": 316,
+   "median_candidates": 95
+  },
+  "10000": {
+   "A_centroid_all_R@5": 0.615,
+   "A_centroid_all_R@10": 0.7672,
+   "B_centroid_user_R@5": 0.6408,
+   "B_centroid_user_R@10": 0.7748,
+   "C_pairs_user_R@5": 0.6613,
+   "C_pairs_user_R@10": 0.7616,
+   "D_lexical_user_R@5": 0.4413,
+   "D_lexical_user_R@10": 0.5201,
+   "A_centroid_all_any@5": 0.7041,
+   "B_centroid_user_any@5": 0.7165,
+   "C_pairs_user_any@5": 0.7299,
+   "D_lexical_user_any@5": 0.5251,
+   "random_R@5": 0.0052,
+   "random_R@10": 0.0105,
+   "n_questions": 121,
+   "n_seeds": 316,
+   "median_candidates": 953
+  },
+  "50000": {
+   "A_centroid_all_R@5": 0.3563,
+   "A_centroid_all_R@10": 0.5074,
+   "B_centroid_user_R@5": 0.3592,
+   "B_centroid_user_R@10": 0.4803,
+   "C_pairs_user_R@5": 0.446,
+   "C_pairs_user_R@10": 0.546,
+   "D_lexical_user_R@5": 0.318,
+   "D_lexical_user_R@10": 0.365,
+   "A_centroid_all_any@5": 0.4464,
+   "B_centroid_user_any@5": 0.4559,
+   "C_pairs_user_any@5": 0.5398,
+   "D_lexical_user_any@5": 0.3985,
+   "random_R@5": 0.001,
+   "random_R@10": 0.0021,
+   "n_questions": 121,
+   "n_seeds": 316,
+   "median_candidates": 4842
+  },
+  "100000": {
+   "A_centroid_all_R@5": 0.2518,
+   "A_centroid_all_R@10": 0.3742,
+   "B_centroid_user_R@5": 0.2753,
+   "B_centroid_user_R@10": 0.384,
+   "C_pairs_user_R@5": 0.3483,
+   "C_pairs_user_R@10": 0.4634,
+   "D_lexical_user_R@5": 0.2388,
+   "D_lexical_user_R@10": 0.3204,
+   "A_centroid_all_any@5": 0.3156,
+   "B_centroid_user_any@5": 0.3517,
+   "C_pairs_user_any@5": 0.4325,
+   "D_lexical_user_any@5": 0.305,
+   "random_R@5": 0.0005,
+   "random_R@10": 0.001,
+   "n_questions": 121,
+   "n_seeds": 316,
+   "median_candidates": 9668
+  }
+ },
+ "tests": {
+  "1000: C_pairs_user - B_centroid_user": {
+   "diff_R@5": 0.0231,
+   "p": 0.0345,
+   "better_q": 11,
+   "worse_q": 8
+  },
+  "1000: B_centroid_user - A_centroid_all": {
+   "diff_R@5": 0.0014,
+   "p": 0.889,
+   "better_q": 9,
+   "worse_q": 6
+  },
+  "1000: C_pairs_user - D_lexical_user": {
+   "diff_R@5": 0.2275,
+   "p": 0.0001,
+   "better_q": 59,
+   "worse_q": 0
+  },
+  "10000: C_pairs_user - B_centroid_user": {
+   "diff_R@5": 0.0205,
+   "p": 0.332,
+   "better_q": 27,
+   "worse_q": 19
+  },
+  "10000: B_centroid_user - A_centroid_all": {
+   "diff_R@5": 0.0258,
+   "p": 0.0445,
+   "better_q": 15,
+   "worse_q": 8
+  },
+  "10000: C_pairs_user - D_lexical_user": {
+   "diff_R@5": 0.22,
+   "p": 0.0001,
+   "better_q": 66,
+   "worse_q": 11
+  },
+  "50000: C_pairs_user - B_centroid_user": {
+   "diff_R@5": 0.0868,
+   "p": 0.0001,
+   "better_q": 36,
+   "worse_q": 11
+  },
+  "50000: B_centroid_user - A_centroid_all": {
+   "diff_R@5": 0.0029,
+   "p": 0.878,
+   "better_q": 19,
+   "worse_q": 14
+  },
+  "50000: C_pairs_user - D_lexical_user": {
+   "diff_R@5": 0.128,
+   "p": 0.0009,
+   "better_q": 53,
+   "worse_q": 14
+  },
+  "100000: C_pairs_user - B_centroid_user": {
+   "diff_R@5": 0.073,
+   "p": 0.0009,
+   "better_q": 30,
+   "worse_q": 11
+  },
+  "100000: B_centroid_user - A_centroid_all": {
+   "diff_R@5": 0.0236,
+   "p": 0.0633,
+   "better_q": 21,
+   "worse_q": 6
+  },
+  "100000: C_pairs_user - D_lexical_user": {
+   "diff_R@5": 0.1095,
+   "p": 0.0013,
+   "better_q": 47,
+   "worse_q": 15
+  }
+ },
+ "seconds": 68.7
+}

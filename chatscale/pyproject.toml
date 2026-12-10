@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatscale"
+version = "0.10.0"
+description = "Benchmark: how chat-archive retrieval accuracy and computing cost scale from 1K to 100K messages"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "psutil>=5.9",
+    "fastembed>=0.3",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+gpu = ["sentence-transformers>=3.0"]
+spark = ["pyspark>=3.5", "pandas"]
+test = ["pytest>=7"]
+
+[project.scripts]
+chatscale = "chatscale.cli:main"
+
+[tool.setuptools]
+packages = ["chatscale"]
