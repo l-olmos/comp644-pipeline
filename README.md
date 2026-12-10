@@ -13,7 +13,7 @@ processes new conversations as they arrive.
 | 2. Distributed processing (Spark, ≥ 2 non-trivial transformations) | Done: window functions (session dedup, earliest date, use counts), joins (Parquet tables, stream-static join, published summaries/facts), pandas UDF (lexical overlap), iterative-join thread grouping | `pipeline/ingest/`, `pipeline/ml/`, `pipeline/threads/`, `chatscale/chatscale/spark_eda.py` |
 | 3. Streaming simulation (Spark Structured Streaming) | Built: day-by-day replay; windowed weekly counts; stream-static join + foreachBatch thread assignment, scored against ground truth | `pipeline/stream/` |
 | 4. Machine learning (MLlib, with metrics) | Done: link classifier (LogisticRegression, GBT; 5-fold CV grouped by question; AUC-ROC/PR, precision/recall, Link R@5) and KMeans threads (silhouette, pair recall) | `pipeline/ml/` |
-| 5. Dashboard / report | To do | |
+| 5. Dashboard / report | Done: one self-contained HTML page made from `results/` (data, linking by size, many vs one person, streaming, MLlib models, grouping, diagnosis) | `pipeline/report/make_dashboard.py` → `results/dashboard.html` |
 
 ## Datasets (public)
 
@@ -63,8 +63,11 @@ bash pipeline/ingest/run_ingest.sh            # DATA=/other/folder MEM=6g to cha
 # 3. Streaming: session vectors from Parquet + embedding cache, then replay arrivals day by day
 bash pipeline/stream/run_stream.sh            # CACHE=~/code/chatscale_cache by default
 
-# 4. ML: MLlib link classifier + KMeans (5-10 min)
+# 4. ML: MLlib link classifier + KMeans, then v2 (rare words, many vs one person); ~12 min
 bash pipeline/ml/run_ml.sh
+
+# 5. Dashboard from results/ -> results/dashboard.html (open in a browser)
+python pipeline/report/make_dashboard.py
 ```
 
 ```bash
