@@ -33,20 +33,24 @@ def load_cache(cache_dir: Path):
     return index, np.concatenate(vecs)
 
 
+def user_message_rows(spark, pq: Path):
+    """pandas rows (session_key, kind, turn_idx, key, session_time) for every user message; key = cache key."""
+    from pyspark.sql import functions as F
+    msgs = spark.read.parquet(str(pq / "messages")).filter("role = 'user'")
+    clipped = F.substring("content", 1, 2000)
+    text = F.when(F.length(F.trim(clipped)) == 0, F.lit("(empty)")).otherwise(clipped)
+    keyed = (msgs.select("session_key", "kind", "turn_idx", F.substring(F.sha1(text), 1, 24).alias("key"))
+             .join(spark.read.parquet(str(pq / "sessions")).select("session_key", "session_time"), "session_key"))
+    return keyed.toPandas()
+
+
 def main():
     pq, cache_dir, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     memory = sys.argv[sys.argv.index("--memory") + 1] if "--memory" in sys.argv else "4g"
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     spark = spark_session(memory)
-    from pyspark.sql import functions as F
-
-    msgs = spark.read.parquet(str(pq / "messages")).filter("role = 'user'")
-    clipped = F.substring("content", 1, 2000)
-    text = F.when(F.length(F.trim(clipped)) == 0, F.lit("(empty)")).otherwise(clipped)
-    keyed = (msgs.select("session_key", "kind", "turn_idx", F.substring(F.sha1(text), 1, 24).alias("key"))
-             .join(spark.read.parquet(str(pq / "sessions")).select("session_key", "session_time"), "session_key"))
-    rows = keyed.toPandas()
+    rows = user_message_rows(spark, pq)
     spark.stop()
     print(f"{len(rows):,} user messages read ({time.time() - t0:.0f} s)", flush=True)
 

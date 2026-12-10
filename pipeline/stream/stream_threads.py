@@ -134,7 +134,7 @@ def main():
     pd.DataFrame(log).to_csv(out / "batches.csv", index=False)
 
     qs = spark.read.parquet(str(pq / "question_sessions")).filter("is_evidence AND source = 's'")
-    qn = spark.read.parquet(str(pq / "questions")).filter("source = 's' AND question_type = 'multi-session'")
+    qn = spark.read.parquet(str(pq / "questions")).filter("source = 's' AND question_type = 'multi-session' AND NOT is_abstention")
     ev = qs.join(qn.select("question_id"), "question_id").select("question_id", "session_key").toPandas()
     spark.stop()
 

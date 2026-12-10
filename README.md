@@ -10,9 +10,9 @@ processes new conversations as they arrive.
 | Component | Status | Where |
 |---|---|---|
 | 1. Data ingestion & storage (≥ 1 GB raw → Parquet) | Built: S + M (3.0 GB raw) → JSON Lines → 4 Parquet tables; schema in `docs/schema.md`. Tested on S; M run pending | `pipeline/ingest/`, `docs/schema.md` |
-| 2. Distributed processing (Spark, ≥ 2 non-trivial transformations) | Partly done: cleaning, joins with published summaries/facts, iterative-join thread grouping. To do: window function, UDF | `chatscale/chatscale/spark_eda.py`, `pipeline/threads/thread_graph_spark.py` |
+| 2. Distributed processing (Spark, ≥ 2 non-trivial transformations) | Done: window functions (session dedup, earliest date, use counts), joins (Parquet tables, stream-static join, published summaries/facts), pandas UDF (lexical overlap), iterative-join thread grouping | `pipeline/ingest/`, `pipeline/ml/`, `pipeline/threads/`, `chatscale/chatscale/spark_eda.py` |
 | 3. Streaming simulation (Spark Structured Streaming) | Built: day-by-day replay; windowed weekly counts; stream-static join + foreachBatch thread assignment, scored against ground truth | `pipeline/stream/` |
-| 4. Machine learning (MLlib, with metrics) | To do (link classifier; clustering into threads) | |
+| 4. Machine learning (MLlib, with metrics) | Done: link classifier (LogisticRegression, GBT; 5-fold CV grouped by question; AUC-ROC/PR, precision/recall, Link R@5) and KMeans threads (silhouette, pair recall) | `pipeline/ml/` |
 | 5. Dashboard / report | To do | |
 
 ## Datasets (public)
@@ -62,6 +62,9 @@ bash pipeline/ingest/run_ingest.sh            # DATA=/other/folder MEM=6g to cha
 
 # 3. Streaming: session vectors from Parquet + embedding cache, then replay arrivals day by day
 bash pipeline/stream/run_stream.sh            # CACHE=~/code/chatscale_cache by default
+
+# 4. ML: MLlib link classifier + KMeans (5-10 min)
+bash pipeline/ml/run_ml.sh
 ```
 
 ```bash
